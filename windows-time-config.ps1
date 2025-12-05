@@ -1,8 +1,8 @@
 $service = Get-Service -Name w32time -ErrorAction SilentlyContinue
 
 # If service is disabled, set it to Automatic
-if ($service.StartType -eq 'Disabled') {
-    Write-Host "Service is disabled. Setting startup type to Automatic..."
+if ($service.StartType -ne 'Automatic') {
+    Write-Host "Service is not Automatic, changing startup type to Automatic..."
     Set-Service -Name $service.Name -StartupType Automatic
 }
 
